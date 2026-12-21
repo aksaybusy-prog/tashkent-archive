@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
     <meta name="theme-color" content="#070709" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="PRIVATE ARCHIVE • TASHKENT" />
@@ -24,6 +26,7 @@
       --line: rgba(243, 241, 236, 0.12);
       --line-strong: rgba(243, 241, 236, 0.28);
       --accent: #f3f1ec;
+      --accent-rgb: 243, 241, 236;
       --danger: #e25555;
       --wheel-h: 52px;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1147,7 +1150,7 @@
     /* =====================================================================
        THREE COMPLETELY DIFFERENT VISUAL WORLDS
        ===================================================================== */
-    .world-jasur { --bg: #08090b; --accent: #60a5fa; }
+    .world-jasur { --bg: #08090b; --accent: #60a5fa; --accent-rgb: 96, 165, 250; }
     .world-jasur .hero-title,
     .world-jasur .plate-title,
     .world-jasur .essay-headline {
@@ -1159,7 +1162,7 @@
     .world-jasur .reveal .photo-plate-main { filter: grayscale(78%) contrast(1.08); }
     .world-jasur .reveal.in-view .photo-plate-main { filter: grayscale(0%) contrast(1.02); }
 
-    .world-dildora { --bg: #03070e; --accent: #b4ff29; }
+    .world-dildora { --bg: #03070e; --accent: #b4ff29; --accent-rgb: 180, 255, 41; }
     .world-dildora .hero-title,
     .world-dildora .plate-title,
     .world-dildora .essay-headline {
@@ -1168,7 +1171,7 @@
       font-weight: 400;
     }
 
-    .world-davron { --bg: #0b0908; --accent: #e09f3e; }
+    .world-davron { --bg: #0b0908; --accent: #e09f3e; --accent-rgb: 224, 159, 62; }
     .world-davron .hero-title {
       font-family: var(--font-display);
       text-transform: uppercase;
@@ -1194,7 +1197,7 @@
       pointer-events: none;
     }
 
-    .world-aziz { --bg: #070a09; --accent: #34d399; }
+    .world-aziz { --bg: #070a09; --accent: #34d399; --accent-rgb: 52, 211, 153; }
     .world-aziz .hero-title {
       font-family: var(--font-serif);
       font-weight: 500;
@@ -1437,28 +1440,40 @@
        ===================================================================== */
     @keyframes kenBurns {
       0% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.075) translate3d(-1.2%, -1.5%, 0); }
+      50% { transform: scale(1.13) translate3d(-2%, -2%, 0); }
       100% { transform: scale(1) translate3d(0, 0, 0); }
     }
 
+    @keyframes heroRise {
+      from { opacity: 0; transform: translate3d(0, 24px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes autoGlareSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      18% { opacity: 0.45; }
+      45% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+      100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+    }
+
     @keyframes auraFloat {
-      0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.45; }
-      50% { transform: translate(-46%, -28px) scale(1.16); opacity: 0.72; }
+      0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(-44%, -30px, 0) scale(1.22); opacity: 0.85; }
     }
 
     @keyframes marqueeGlide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     @keyframes cueBob {
-      0%, 100% { transform: translateY(0); opacity: 0.55; }
-      50% { transform: translateY(6px); opacity: 1; }
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(7px); opacity: 1; }
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.72); }
+      50% { opacity: 0.35; transform: scale(0.7); }
     }
 
     @keyframes btnSheen {
@@ -1467,8 +1482,13 @@
     }
 
     @keyframes ringPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2), 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
-      50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0), 0 0 22px color-mix(in srgb, var(--accent) 85%, transparent); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.38), 0 0 14px rgba(var(--accent-rgb), 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0), 0 0 24px rgba(var(--accent-rgb), 0.88); }
+    }
+
+    @keyframes borderBreath {
+      0%, 100% { border-color: rgba(var(--accent-rgb), 0.25); }
+      50% { border-color: rgba(var(--accent-rgb), 0.62); }
     }
 
     @keyframes dialSpinSlow {
@@ -1543,22 +1563,27 @@
 
     /* Hero breathing aura, Ken Burns & scroll cue */
     .hero-bg-photo img {
-      animation: kenBurns 24s ease-in-out infinite;
+      animation: kenBurns 16s ease-in-out infinite;
     }
 
     .hero-aura {
       position: absolute;
       left: 50%;
       bottom: 8%;
-      width: min(92vw, 620px);
-      height: min(62vw, 380px);
+      width: min(96vw, 640px);
+      height: min(68vw, 420px);
       border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 68%);
-      filter: blur(54px);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.34) 0%, rgba(var(--accent-rgb), 0.08) 45%, transparent 72%);
+      filter: blur(48px);
       pointer-events: none;
       z-index: 1;
-      animation: auraFloat 9s ease-in-out infinite;
+      animation: auraFloat 7s ease-in-out infinite;
     }
+
+    .story-screen.active .hero-eyebrow { animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+    .story-screen.active .hero-title { animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+    .story-screen.active .hero-lead { animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both; }
+    .story-screen.active .hero-meta-strip { animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
 
     .hero-title {
       text-shadow: 0 8px 36px rgba(0, 0, 0, 0.65);
@@ -1578,33 +1603,41 @@
       text-transform: uppercase;
       color: var(--accent);
       cursor: pointer;
-      animation: cueBob 2.2s ease-in-out infinite;
+      animation: cueBob 2s ease-in-out infinite;
     }
 
     /* Continuous kinetic marquee */
     .marquee-track {
       display: inline-flex;
       width: max-content;
-      animation: marqueeGlide 32s linear infinite;
+      animation: marqueeGlide 26s linear infinite;
     }
 
     .marquee-band:hover .marquee-track {
       animation-play-state: paused;
     }
 
-    /* Interactive Photo Plate: 3D tilt, viewfinder corners, glare */
+    /* Interactive Photo Plate: 3D tilt, viewfinder corners, glare & mobile sheen */
     .photo-plate {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
       transform-style: preserve-3d;
+      will-change: transform;
     }
 
-    .photo-plate:hover {
-      border-color: color-mix(in srgb, var(--accent) 62%, rgba(255, 255, 255, 0.16));
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--accent) 16%, transparent);
+    .reveal.in-view .photo-plate {
+      border-color: rgba(var(--accent-rgb), 0.36);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 0 22px rgba(var(--accent-rgb), 0.14);
     }
 
-    .photo-plate:hover .photo-plate-main {
-      transform: scale(1.025);
+    .photo-plate:hover,
+    .photo-plate.touch-active {
+      border-color: rgba(var(--accent-rgb), 0.72);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), 0 0 30px rgba(var(--accent-rgb), 0.24);
+    }
+
+    .photo-plate:hover .photo-plate-main,
+    .photo-plate.touch-active .photo-plate-main {
+      transform: scale(1.03);
     }
 
     .photo-plate-main {
@@ -1617,33 +1650,52 @@
       z-index: 3;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 62%);
-      transition: opacity 0.28s ease;
+      background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.2), transparent 62%);
+      transition: opacity 0.25s ease;
     }
 
-    .photo-plate:hover .photo-glare {
+    .photo-plate:hover .photo-glare,
+    .photo-plate.touch-active .photo-glare {
       opacity: 1;
+    }
+
+    .photo-plate::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.11), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      opacity: 0;
+    }
+
+    .reveal.in-view .photo-plate::before {
+      animation: autoGlareSweep 6.5s ease-in-out infinite;
     }
 
     /* Leica viewfinder corner brackets */
     .vf-corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       z-index: 4;
       pointer-events: none;
       opacity: 0;
       border-color: var(--accent);
-      transition: opacity 0.45s ease 0.2s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+      transition: opacity 0.45s ease 0.18s, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
     }
 
-    .vf-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; transform: translate(-6px, -6px); }
-    .vf-tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; transform: translate(6px, -6px); }
-    .vf-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; transform: translate(-6px, 6px); }
-    .vf-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; transform: translate(6px, 6px); }
+    .vf-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; transform: translate(-8px, -8px); }
+    .vf-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; transform: translate(8px, -8px); }
+    .vf-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; transform: translate(-8px, 8px); }
+    .vf-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; transform: translate(8px, 8px); }
 
     .reveal.in-view .vf-corner {
-      opacity: 0.72;
+      opacity: 0.85;
       transform: translate(0, 0);
     }
 
@@ -1653,7 +1705,7 @@
       gap: 7px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-color: color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.2));
+      border-color: rgba(var(--accent-rgb), 0.62);
     }
 
     .video-tag::before {
@@ -1663,7 +1715,7 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
-      animation: pulseDot 1.4s ease-in-out infinite;
+      animation: pulseDot 1.3s ease-in-out infinite;
     }
 
     /* Filmstrip subtle glow */
@@ -1671,25 +1723,27 @@
       transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .filmstrip-thumb:hover {
+    .filmstrip-thumb:hover,
+    .filmstrip-thumb:active {
       transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 16px color-mix(in srgb, var(--accent) 28%, transparent);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(var(--accent-rgb), 0.34);
     }
 
     /* Vinyl album artwork + pulse */
     .vinyl-btn {
       background-size: cover;
       background-position: center;
-      border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+      border-color: rgba(var(--accent-rgb), 0.72);
       transition: transform 0.2s ease, box-shadow 0.3s ease;
     }
 
     .vinyl-btn.spinning {
-      animation: vinylSpin 5.5s linear infinite, ringPulse 2.4s ease-in-out infinite;
+      animation: vinylSpin 5.5s linear infinite, ringPulse 2.2s ease-in-out infinite;
     }
 
     .audio-bar {
-      border-top-color: color-mix(in srgb, var(--accent) 42%, var(--line-strong));
+      border-top-color: rgba(var(--accent-rgb), 0.48);
       box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.45);
     }
 
@@ -1701,7 +1755,11 @@
     .sleeve-disc {
       background-size: cover;
       background-position: center;
-      box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 32%, transparent);
+      box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.38);
+    }
+
+    .signature-widget {
+      animation: borderBreath 4s ease-in-out infinite;
     }
 
     .live-pill {
@@ -1741,7 +1799,8 @@
     .closing-card {
       position: relative;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 11%, transparent), rgba(255, 255, 255, 0.015) 60%);
+      background: radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.16), rgba(255, 255, 255, 0.015) 60%);
+      animation: borderBreath 4.5s ease-in-out infinite;
     }
 
     .hold-ring-btn:hover .hold-ring-track {
@@ -2198,25 +2257,33 @@
     // =========================================================================
     // LIVE 60FPS ATMOSPHERE CANVAS (UNIQUE PER PERSON)
     // =========================================================================
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
     function resizeWorldCanvas() {
-      worldCanvas.width = window.innerWidth;
-      worldCanvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      worldCanvas.width = Math.floor(cw * dpr);
+      worldCanvas.height = Math.floor(ch * dpr);
+      worldCanvas.style.width = `${cw}px`;
+      worldCanvas.style.height = `${ch}px`;
+      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initParticles();
     }
 
     function initParticles() {
-      const count = canvasMode === "gate" ? 28 : 42;
+      const count = canvasMode === "gate" ? 36 : 52;
       particles = Array.from({ length: count }, () => ({
-        x: Math.random() * worldCanvas.width,
-        y: Math.random() * worldCanvas.height,
-        r: Math.random() * 2.2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: canvasMode === "underwater" ? -(Math.random() * 0.45 + 0.15)
-          : canvasMode === "embers" ? -(Math.random() * 0.55 + 0.2)
-          : canvasMode === "nightlights" ? (Math.random() * 0.35 + 0.12)
-          : canvasMode === "rain" ? (Math.random() * 2.4 + 1.8)
-          : (Math.random() - 0.5) * 0.15,
-        alpha: Math.random() * 0.5 + 0.15,
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: Math.random() * 2.5 + 0.9,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: canvasMode === "underwater" ? -(Math.random() * 0.65 + 0.22)
+          : canvasMode === "embers" ? -(Math.random() * 0.8 + 0.28)
+          : canvasMode === "nightlights" ? (Math.random() * 0.45 + 0.16)
+          : canvasMode === "rain" ? (Math.random() * 3.2 + 2.4)
+          : (Math.random() - 0.5) * 0.24,
+        alpha: Math.random() * 0.55 + 0.25,
         phase: Math.random() * Math.PI * 2
       }));
     }
@@ -2227,8 +2294,8 @@
     }
 
     function renderWorldCanvas(time) {
-      const w = worldCanvas.width;
-      const h = worldCanvas.height;
+      const w = cw;
+      const h = ch;
       wCtx.clearRect(0, 0, w, h);
 
       if (canvasMode === "underwater") {
@@ -3502,20 +3569,30 @@
 
       storyMount.querySelectorAll(".photo-plate").forEach((plate) => {
         plate.addEventListener("click", () => openLightbox(Number(plate.dataset.mediaIndex)));
-        plate.addEventListener("pointermove", (e) => {
-          if (e.pointerType !== "mouse") return;
+        const updateTilt = (clientX, clientY, isTouch) => {
           const r = plate.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
+          const px = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+          const py = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
           plate.style.setProperty("--gx", `${px * 100}%`);
           plate.style.setProperty("--gy", `${py * 100}%`);
-          const rx = (0.5 - py) * 5;
-          const ry = (px - 0.5) * 6;
-          plate.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          const rx = (0.5 - py) * (isTouch ? 4.5 : 5.5);
+          const ry = (px - 0.5) * (isTouch ? 5.5 : 6.5);
+          plate.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.015)`;
+        };
+        plate.addEventListener("pointermove", (e) => {
+          updateTilt(e.clientX, e.clientY, e.pointerType !== "mouse");
         });
-        plate.addEventListener("pointerleave", () => {
+        plate.addEventListener("pointerdown", (e) => {
+          plate.classList.add("touch-active");
+          updateTilt(e.clientX, e.clientY, true);
+        });
+        const resetTilt = () => {
+          plate.classList.remove("touch-active");
           plate.style.transform = "";
-        });
+        };
+        plate.addEventListener("pointerup", resetTilt);
+        plate.addEventListener("pointercancel", resetTilt);
+        plate.addEventListener("pointerleave", resetTilt);
       });
 
       storyMount.querySelectorAll(".note-row").forEach((row) => {
@@ -3623,6 +3700,23 @@
         inner.style.transform = `translateY(${-p * 36}px)`;
         inner.style.opacity = String(1 - p * 1.05);
       }
+
+      // Fallback reveal & mobile scroll-driven parallax tilt on visible plates
+      storyMount.querySelectorAll(".reveal:not(.in-view)").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.94 && rect.bottom > 0) el.classList.add("in-view");
+      });
+
+      storyMount.querySelectorAll(".photo-plate").forEach((plate) => {
+        if (plate.classList.contains("touch-active")) return;
+        const rect = plate.getBoundingClientRect();
+        if (rect.bottom > -80 && rect.top < vh + 80) {
+          const norm = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const tiltX = Math.max(-5, Math.min(5, -norm * 5.2));
+          const shiftY = Math.max(-14, Math.min(14, norm * 16));
+          plate.style.transform = `perspective(900px) translate3d(0, ${shiftY.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(2)}deg)`;
+        }
+      });
 
       // Marquee glides continuously via CSS animation
     }
