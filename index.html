@@ -1806,6 +1806,174 @@
     .hold-ring-btn:hover .hold-ring-track {
       stroke: var(--accent);
     }
+
+    /* =====================================================================
+       EXTRAORDINARY 3s HOLD-TO-UNLOCK RITUAL
+       ===================================================================== */
+    .hold-wrap,
+    .hold-ring-btn,
+    .hold-ring-btn * {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+
+    .hold-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 148px;
+      height: 148px;
+    }
+
+    .hold-ring-btn {
+      width: 118px;
+      height: 118px;
+      z-index: 3;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, rgba(10, 10, 14, 0.92) 72%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .hold-ring-btn.holding {
+      transform: scale(0.94);
+      box-shadow: 0 0 36px rgba(var(--accent-rgb), 0.55), inset 0 0 24px rgba(var(--accent-rgb), 0.28);
+    }
+
+    .hold-ring-fill {
+      stroke-dasharray: 264;
+      stroke-dashoffset: 264;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.85));
+      transition: none;
+    }
+
+    .hold-ring-center {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .hold-pct {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .hold-ring-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: rgba(243, 241, 236, 0.78);
+    }
+
+    .hold-sonar {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes sonarExpand {
+      0% { transform: scale(0.88); opacity: 0.75; }
+      100% { transform: scale(1.68); opacity: 0; }
+    }
+
+    .hold-stage.holding .hold-sonar-1 {
+      animation: sonarExpand 1.25s ease-out infinite;
+    }
+
+    .hold-stage.holding .hold-sonar-2 {
+      animation: sonarExpand 1.25s ease-out 0.62s infinite;
+    }
+
+    .hold-burst-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes burstWave {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(9); opacity: 0; }
+    }
+
+    .closing-card.bursting .hold-burst-ring {
+      animation: burstWave 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hold-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-height: 16px;
+    }
+
+    .closing-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      pointer-events: none;
+      z-index: 6;
+      animation: sparkFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0); opacity: 0; }
+    }
+
+    .letter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--accent);
+      vertical-align: -0.15em;
+      margin-left: 3px;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hold-card-shake {
+      animation: cardChargeShake 0.12s linear infinite;
+    }
+
+    @keyframes cardChargeShake {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-1.2px, 0.8px, 0); }
+      50% { transform: translate3d(1.2px, -0.6px, 0); }
+      75% { transform: translate3d(-0.8px, -1px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
   </style>
 </head>
 <body>
@@ -3519,20 +3687,28 @@
           </section>
 
           <section class="closing-section reveal" data-counter="ФИНАЛ">
-            <div class="closing-card">
+            <div class="closing-card" id="closingCard">
+              <div class="hold-burst-ring" aria-hidden="true"></div>
               <div class="closing-label">Закрытая запись</div>
               <h3 class="closing-title">${person.closingTitle}</h3>
               <div class="hold-wrap" id="holdWrap">
-                <button class="hold-ring-btn" id="holdBtn" type="button" aria-label="Удерживайте для открытия письма">
-                  <svg viewBox="0 0 92 92">
-                    <circle class="hold-ring-track" cx="46" cy="46" r="42"></circle>
-                    <circle class="hold-ring-fill" id="holdFill" cx="46" cy="46" r="42"></circle>
-                  </svg>
-                  <span class="hold-ring-label">Держи</span>
-                </button>
-                <span class="hold-hint">Удерживай 1.2 сек, чтобы открыть</span>
+                <div class="hold-stage" id="holdStage">
+                  <span class="hold-sonar hold-sonar-1" aria-hidden="true"></span>
+                  <span class="hold-sonar hold-sonar-2" aria-hidden="true"></span>
+                  <button class="hold-ring-btn" id="holdBtn" type="button" aria-label="Удерживайте для открытия письма">
+                    <svg viewBox="0 0 92 92">
+                      <circle class="hold-ring-track" cx="46" cy="46" r="42"></circle>
+                      <circle class="hold-ring-fill" id="holdFill" cx="46" cy="46" r="42"></circle>
+                    </svg>
+                    <span class="hold-ring-center">
+                      <span class="hold-pct" id="holdPct">0%</span>
+                      <span class="hold-ring-label" id="holdLabel">Держи</span>
+                    </span>
+                  </button>
+                </div>
+                <span class="hold-status" id="holdStatus">Удерживай 3 сек, чтобы снять печать</span>
               </div>
-              <p class="closing-letter" id="closingLetter">${person.closingLetter}</p>
+              <p class="closing-letter" id="closingLetter" data-full="${person.closingLetter.replace(/"/g, "&quot;")}"></p>
             </div>
           </section>
         </div>
@@ -3602,52 +3778,202 @@
         });
       });
 
-      // Hold-to-unlock tactile letter interaction
+      // Extraordinary mobile-proof 3s hold-to-unlock ritual with charging sound, sparks & typewriter reveal
       const holdBtn = document.getElementById("holdBtn");
+      const holdStage = document.getElementById("holdStage");
       const holdFill = document.getElementById("holdFill");
       const holdWrap = document.getElementById("holdWrap");
+      const holdPct = document.getElementById("holdPct");
+      const holdLabel = document.getElementById("holdLabel");
+      const holdStatus = document.getElementById("holdStatus");
+      const closingCard = document.getElementById("closingCard");
       const closingLetter = document.getElementById("closingLetter");
 
       if (holdBtn && holdFill && closingLetter) {
-        let holdRaf = null;
-        let holdStart = 0;
-        const HOLD_MS = 1150;
+        let holding = false;
+        let unlocked = false;
+        let progress = 0; // 0..1
+        let lastFrame = 0;
+        let rafLoop = null;
+        let lastTickStep = -1;
+        let chargeOsc = null;
+        let chargeGain = null;
+        const HOLD_MS = 3000;
+        const DRAIN_MS = 1100;
         const CIRC = 264;
 
-        const finishHold = () => {
-          cancelAnimationFrame(holdRaf);
-          playLetterRevealChord();
-          if (navigator.vibrate) navigator.vibrate([20, 30, 40]);
-          holdWrap.style.display = "none";
-          closingLetter.classList.add("shown");
+        const stopChargeAudio = () => {
+          try {
+            if (chargeGain && audioCtx) {
+              chargeGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
+            }
+            if (chargeOsc) {
+              const o = chargeOsc;
+              chargeOsc = null;
+              setTimeout(() => { try { o.stop(); o.disconnect(); } catch (_) {} }, 120);
+            }
+          } catch (_) {}
+          chargeGain = null;
         };
 
-        const stepHold = (ts) => {
-          const pct = Math.min(1, (ts - holdStart) / HOLD_MS);
-          holdFill.style.strokeDashoffset = String(CIRC * (1 - pct));
-          if (pct >= 1) {
-            finishHold();
+        const startChargeAudio = () => {
+          try {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            stopChargeAudio();
+            chargeOsc = ctx.createOscillator();
+            chargeGain = ctx.createGain();
+            chargeOsc.type = "triangle";
+            chargeOsc.frequency.setValueAtTime(140 + progress * 420, ctx.currentTime);
+            chargeGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            chargeGain.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 0.08);
+            chargeOsc.connect(chargeGain);
+            chargeGain.connect(ctx.destination);
+            chargeOsc.start();
+          } catch (_) {}
+        };
+
+        const updateVisuals = () => {
+          holdFill.style.strokeDashoffset = String(CIRC * (1 - progress));
+          if (holdPct) holdPct.textContent = `${Math.round(progress * 100)}%`;
+          if (chargeOsc && audioCtx) {
+            try { chargeOsc.frequency.setTargetAtTime(140 + progress * 540, audioCtx.currentTime, 0.04); } catch (_) {}
+          }
+          if (holdStatus) {
+            if (progress === 0) holdStatus.textContent = "Удерживай 3 сек, чтобы снять печать";
+            else if (progress < 0.35) holdStatus.textContent = "Снятие защиты…";
+            else if (progress < 0.72) holdStatus.textContent = "Расшифровка послания…";
+            else holdStatus.textContent = "Не отпускай! Почти готово…";
+          }
+          if (holdLabel) {
+            holdLabel.textContent = holding ? "Пульс" : "Держи";
+          }
+          if (closingCard) {
+            closingCard.classList.toggle("hold-card-shake", holding && progress > 0.62);
+          }
+        };
+
+        const spawnSparks = () => {
+          if (!closingCard) return;
+          for (let i = 0; i < 22; i++) {
+            const sp = document.createElement("span");
+            sp.className = "closing-spark";
+            const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+            const dist = 75 + Math.random() * 145;
+            sp.style.setProperty("--sx", `${Math.cos(angle) * dist}px`);
+            sp.style.setProperty("--sy", `${Math.sin(angle) * dist}px`);
+            closingCard.appendChild(sp);
+            setTimeout(() => sp.remove(), 950);
+          }
+        };
+
+        const typewriteLetter = (text) => {
+          closingLetter.innerHTML = "";
+          const span = document.createElement("span");
+          const cursor = document.createElement("span");
+          cursor.className = "letter-cursor";
+          closingLetter.appendChild(span);
+          closingLetter.appendChild(cursor);
+          closingLetter.classList.add("shown");
+
+          let idx = 0;
+          const typeStep = () => {
+            if (idx < text.length) {
+              span.textContent += text[idx];
+              idx++;
+              const ch = text[idx - 1];
+              const delay = ch === "." || ch === "—" ? 120 : ch === "," ? 70 : 28;
+              setTimeout(typeStep, delay);
+            } else {
+              setTimeout(() => cursor.remove(), 1400);
+            }
+          };
+          setTimeout(typeStep, 180);
+        };
+
+        const finishHold = () => {
+          unlocked = true;
+          holding = false;
+          if (rafLoop) cancelAnimationFrame(rafLoop);
+          rafLoop = null;
+          stopChargeAudio();
+          if (closingCard) {
+            closingCard.classList.remove("hold-card-shake");
+            closingCard.classList.add("bursting");
+          }
+          playLetterRevealChord();
+          if (navigator.vibrate) navigator.vibrate([25, 35, 60]);
+          spawnSparks();
+          holdWrap.style.display = "none";
+          const fullText = closingLetter.dataset.full || person.closingLetter || "";
+          typewriteLetter(fullText);
+        };
+
+        const tick = (now) => {
+          if (unlocked) return;
+          const dt = Math.min(80, Math.max(0, now - lastFrame));
+          lastFrame = now;
+
+          if (holding) {
+            progress = Math.min(1, progress + dt / HOLD_MS);
+            const step = Math.floor(progress * 10);
+            if (step > lastTickStep && step > 0 && step < 10) {
+              lastTickStep = step;
+              playMechanicalClick();
+              if (navigator.vibrate) navigator.vibrate(8 + step * 2);
+            }
           } else {
-            holdRaf = requestAnimationFrame(stepHold);
+            progress = Math.max(0, progress - dt / DRAIN_MS);
+            lastTickStep = Math.floor(progress * 10) - 1;
+          }
+
+          updateVisuals();
+
+          if (progress >= 1) {
+            finishHold();
+            return;
+          }
+          if (holding || progress > 0) {
+            rafLoop = requestAnimationFrame(tick);
+          } else {
+            rafLoop = null;
           }
         };
 
         const startHold = (e) => {
-          e.preventDefault();
-          holdStart = performance.now();
-          if (navigator.vibrate) navigator.vibrate(10);
-          holdRaf = requestAnimationFrame(stepHold);
+          if (unlocked) return;
+          if (e && e.cancelable) e.preventDefault();
+          if (holding) return;
+          holding = true;
+          holdBtn.classList.add("holding");
+          if (holdStage) holdStage.classList.add("holding");
+          startChargeAudio();
+          if (navigator.vibrate) navigator.vibrate(12);
+          lastFrame = performance.now();
+          if (!rafLoop) rafLoop = requestAnimationFrame(tick);
         };
 
-        const cancelHold = () => {
-          cancelAnimationFrame(holdRaf);
-          holdFill.style.strokeDashoffset = String(CIRC);
+        const endHold = () => {
+          if (!holding || unlocked) return;
+          holding = false;
+          holdBtn.classList.remove("holding");
+          if (holdStage) holdStage.classList.remove("holding");
+          stopChargeAudio();
+          if (closingCard) closingCard.classList.remove("hold-card-shake");
+          if (!rafLoop && progress > 0) {
+            lastFrame = performance.now();
+            rafLoop = requestAnimationFrame(tick);
+          }
         };
 
-        holdBtn.addEventListener("pointerdown", startHold);
-        holdBtn.addEventListener("pointerup", cancelHold);
-        holdBtn.addEventListener("pointerleave", cancelHold);
-        holdBtn.addEventListener("pointercancel", cancelHold);
+        // Bulletproof mobile + desktop event bindings (works inside Telegram WebView!)
+        holdBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+        holdBtn.addEventListener("touchstart", startHold, { passive: false });
+        holdBtn.addEventListener("touchend", endHold);
+        holdBtn.addEventListener("touchcancel", endHold);
+        holdBtn.addEventListener("mousedown", startHold);
+        window.addEventListener("mouseup", endHold);
+        holdBtn.addEventListener("mouseleave", endHold);
       }
     }
 
